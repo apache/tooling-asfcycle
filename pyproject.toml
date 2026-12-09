@@ -1,0 +1,37 @@
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14"]
+build-backend = "uv_build"
+
+[project]
+name = "asfcycle"
+version = "0.0.1.dev0+dev"
+description = "Release commands and checks for ASF Python packages published through ATR"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "ASF Tooling", email = "dev@tooling.apache.org" }]
+
+[project.scripts]
+asfcycle = "asfcycle.__main__:main"
+
+[project.urls]
+Source = "https://github.com/apache/tooling-asfcycle"
+
+[dependency-groups]
+dev = [{ include-group = "test" }, "prek", "pyright", "ruff", "zizmor"]
+release = ["asfcycle"]
+test = ["pytest"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["C90", "E", "F", "I", "N", "RUF", "S", "UP", "W"]
+per-file-ignores = { "src/asfcycle/git.py" = ["S603", "S607"], "src/asfcycle/pins.py" = ["S603", "S607"], "tests/*" = ["S101", "S603", "S607"] }
+
+[tool.uv]
+exclude-newer = "5 days"

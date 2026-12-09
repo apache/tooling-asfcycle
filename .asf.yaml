@@ -1,0 +1,39 @@
+github:
+  description: "Release commands and checks for ASF Python packages published through ATR"
+  features:
+    issues: true
+  dependabot_alerts: true
+  dependabot_updates: false
+  enabled_merge_buttons:
+    squash: true
+    merge: false
+    rebase: true
+  rulesets:
+    - name: "Main branch"
+      type: branch
+      branches:
+        includes:
+          - "main"
+      required_linear_history: true
+    - name: "Release tags"
+      target: tag
+      enforcement: active
+      conditions:
+        ref_name:
+          include:
+            - "refs/tags/v*"
+          exclude: []
+      rules:
+        - type: update
+        - type: deletion
+  environments:
+    pypi:
+      deployment_branch_policy:
+        policies:
+          - name: "v*"
+            type: tag
+
+notifications:
+  commits: commits@tooling.apache.org
+  issues: issues@tooling.apache.org
+  pullrequests: issues@tooling.apache.org
