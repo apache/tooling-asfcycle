@@ -8,7 +8,7 @@ exclude-newer-span = "P5D"
 
 [[package]]
 name = "asfcycle"
-version = "0.0.1"
+version = "0.0.2.dev0+dev"
 source = { editable = "." }
 
 [package.dev-dependencies]

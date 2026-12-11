@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "asfcycle"
-version = "0.0.1"
+version = "0.0.2.dev0+dev"
 description = "Release commands and checks for ASF Python packages published through ATR"
 readme = "README.md"
 requires-python = ">=3.11"
